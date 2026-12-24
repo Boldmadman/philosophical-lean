@@ -1,6 +1,6 @@
 # Philosophical Lean · 论证结构审计（IdeologyAudit）
 
-把哲学／意识形态论证的结构做成可编译、可审计的 Lean 模块：五层主张分类、公理层冲突定位、共享桥标记、翻译保真、四站串联。
+把哲学／意识形态论证的结构做成可编译、可审计的 Lean 模块：五层主张分类、公理层冲突定位、共享桥标记、翻译保真、四站串联、转换下的保持。
 不裁决价值对错，只把前提、公理、推理、边界显式化。
 
 纯 core Lean 4.36，零 sorry，无自造 `axiom`，公理面在 {propext, Quot.sound, Classical.choice} 内。
@@ -24,7 +24,11 @@
   `proofObligations`（只留定理类句子）、`Report` / `report`（跑前两站）、`ledger`（台账：已证 3 站、条件句 1 站、假设 3 站）；
   12 条定理：清单恰为定理类且是子集不更长、产物保长、`pipeline_summary` 四站合一、
   `chain_breaks_without_faithful` 抽掉保真推论保持就断、台账计数与「假设不承担证明」。
-- `IdeologyAudit_check.lean` —— `#print axioms` 检查（主模块 11 条 + 解析模块 12 条 + 对比模块 16 条 + 保真模块 11 条 + 串联模块 12 条）。
+- `IdeologyPreserve.lean` —— 转换下的保持（2026-12-24 第六刀）：系统改表示／运行方式后，什么必须保持、什么可安全丢、最小代价下界。
+  `Sys`（状态、步进、初始、目标）、`Reach`、`StepStar`、`Solvable`、`Invariant`、`CanReachGoal`、
+  单向对应 `Sim`、双向对应 `Cover`；13 条定理，全部零公理。
+  第四问（资源不足先丢什么）需要代价模型，本模块留白。
+- `IdeologyAudit_check.lean` —— `#print axioms` 检查（主模块 11 条 + 解析模块 12 条 + 对比模块 16 条 + 保真模块 11 条 + 串联模块 12 条 + 保持模块 13 条）。
 - `IdeologyAudit_v0.lean` —— 初稿（带全局 `axiom`，能编译，但环境不一致：`boom : False` 可证）。
 - `IdeologyAudit_v1.lean` —— 第一版修正稿（无 axiom 参数化）；主模块是它的整理版。
 - `IdeologyAudit_boundary_probe.lean` —— 边界探针（2026-12-24）：最小公式语言 + 推演关系 `Derives` + 反模型，
@@ -133,6 +137,21 @@
 | 分类在语义上正确 | 假设 | 句法规则只证规则性质 |
 | 价值公理本身 | 假设 | 不裁决对错 |
 
+## 转换下的保持（IdeologyPreserve）
+
+底层一句：转换要有双向对应（`Cover`），目标可达性与不变量才跨得过去。全部 13 条零公理。
+
+| 定理 | 内容 | 公理面 |
+|---|---|---|
+| `reach_map` / `reach_of_map` | 可达状态在 `Cover` 下双向对应 | 无 |
+| `solvable_fwd` / `solvable_bwd` / `solvable_iff` | 目标可达性（承诺做得到）双向不变 | 无 |
+| `invariant_iff` | 不变量若被映射保持且反映，两边同时成立 | 无 |
+| `sim_not_enough` | 只有单向 `Sim` 不够：新系统多一条到目标的步，旧系统其实做不到 | 无 |
+| `star_map` / `star_lift` | 多步可达在 `Cover` 下双向对应 | 无 |
+| `canReachGoal_map` / `canReachGoal_lift` | 单状态的目标可达性双向保持 | 无 |
+| `cover_same_class_canReach` | 映到同一抽象状态的两个状态，目标可达性一致 | 无 |
+| `separable_not_merged` | 最小代价下界：可解与不可解的状态在任何正确抽象里必须分开 | 无 |
+
 ## 编译
 
 ```bash
@@ -141,6 +160,7 @@ LEAN_PATH=. lean -o IdeologyParse.olean IdeologyParse.lean
 LEAN_PATH=. lean -o IdeologyCompare.olean IdeologyCompare.lean
 LEAN_PATH=. lean -o IdeologyFidelity.olean IdeologyFidelity.lean
 LEAN_PATH=. lean -o IdeologyPipeline.olean IdeologyPipeline.lean
+LEAN_PATH=. lean -o IdeologyPreserve.olean IdeologyPreserve.lean
 LEAN_PATH=. lean IdeologyAudit_check.lean
 ```
 
@@ -149,3 +169,4 @@ LEAN_PATH=. lean IdeologyAudit_check.lean
 1. 线索词表扩充：目前五张词表是手工小样本，可按语料迭代（仍只证规则性质，不证语义正确）。
 2. 多理论对比样例：目前只有 auditA / auditB 一对，可加第三、第四条理论，看冲突能否定位到更细的桥。
 3. 外部对照接口：把台账里的「翻译保真」假设换成可检验的语义对照表。
+4. 代价模型：给系统加预算格与每站消耗，回答「资源不足时先丢什么」；并把「存在性／表示性／可达性／可控性／可验证性之间的桥」逐座搭起来（目前只搭了可达性）。

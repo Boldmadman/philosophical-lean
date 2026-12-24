@@ -3,6 +3,7 @@ import IdeologyParse
 import IdeologyCompare
 import IdeologyFidelity
 import IdeologyPipeline
+import IdeologyPreserve
 
 #print axioms kinds_length
 #print axioms only_theorem_bears_proof
@@ -70,3 +71,17 @@ import IdeologyPipeline
 #print axioms IdeologyPipeline.ledger_has_proved_and_assumed
 #print axioms IdeologyPipeline.ledger_counts
 #print axioms IdeologyPipeline.assumed_stations_are_not_proved
+-- IdeologyPreserve
+#print axioms IdeologyPreserve.reach_map
+#print axioms IdeologyPreserve.reach_of_map
+#print axioms IdeologyPreserve.solvable_fwd
+#print axioms IdeologyPreserve.solvable_bwd
+#print axioms IdeologyPreserve.solvable_iff
+#print axioms IdeologyPreserve.invariant_iff
+#print axioms IdeologyPreserve.sim_not_enough
+#print axioms IdeologyPreserve.star_map
+#print axioms IdeologyPreserve.star_lift
+#print axioms IdeologyPreserve.canReachGoal_map
+#print axioms IdeologyPreserve.canReachGoal_lift
+#print axioms IdeologyPreserve.cover_same_class_canReach
+#print axioms IdeologyPreserve.separable_not_merged
