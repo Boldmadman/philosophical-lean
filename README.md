@@ -1,6 +1,6 @@
 # Philosophical Lean · 论证结构审计（IdeologyAudit）
 
-把哲学／意识形态论证的结构做成可编译、可审计的 Lean 模块：五层主张分类、公理层冲突定位、共享桥标记。
+把哲学／意识形态论证的结构做成可编译、可审计的 Lean 模块：五层主张分类、公理层冲突定位、共享桥标记、翻译保真。
 不裁决价值对错，只把前提、公理、推理、边界显式化。
 
 纯 core Lean 4.36，零 sorry，无自造 `axiom`，公理面在 {propext, Quot.sound, Classical.choice} 内。
@@ -17,7 +17,10 @@
 - `IdeologyCompare.lean` —— 多理论对比（待办③，2026-12-24）：`auditA` / `auditB` 的冲突定位形式化。
   `Comparison`（两条审计记录 + 各自语义价值公理 + 共享桥 `Excludes E F`）、`comparisonAB`；
   16 条定理证记录层同构、共享桥同一、冲突对称、判决三分（只 A／只 B／都不取相容，都取不可能）、对比结论仍是定理类主张。
-- `IdeologyAudit_check.lean` —— `#print axioms` 检查（主模块 11 条 + 解析模块 12 条 + 对比模块 16 条）。
+- `IdeologyFidelity.lean` —— 翻译保真（2026-12-24 第四刀）：自然语言 → 形式陈述这一步的对错内核管不到，本模块把它做成对象。
+  `Language`（语句类型 + 逐世界真假）、`Faithful`（翻译保真）、`Equiv`、`Entails`；11 条定理：
+  保真带来的好处（恒等、复合、等值双向保持、推论双向保持、等值意义下单射）+ 三道边界（恒真翻译不保真、内核只看目标命题、保真不是句法性质）+ 保真只能作假设。
+- `IdeologyAudit_check.lean` —— `#print axioms` 检查（主模块 11 条 + 解析模块 12 条 + 对比模块 16 条 + 保真模块 11 条）。
 - `IdeologyAudit_v0.lean` —— 初稿（带全局 `axiom`，能编译，但环境不一致：`boom : False` 可证）。
 - `IdeologyAudit_v1.lean` —— 第一版修正稿（无 axiom 参数化）；主模块是它的整理版。
 - `IdeologyAudit_boundary_probe.lean` —— 边界探针（2026-12-24）：最小公式语言 + 推演关系 `Derives` + 反模型，
@@ -85,12 +88,29 @@
 | `comparison_conclusion_is_theorem` | 对比结论 `¬(E∧F)` 属定理类，承担证明义务 | propext |
 | `comparison_rhetoric_not_proofBearing` | 两边都有的口号不承担证明义务 | propext |
 
+## 翻译保真（IdeologyFidelity）
+
+| 定理 | 内容 | 公理面 |
+|---|---|---|
+| `faithful_id` | 恒等翻译保真 | 无 |
+| `faithful_comp` | 两段保真，复合也保真 | 无 |
+| `faithful_equiv_iff` | 保真双向保持语义等值 | 无 |
+| `faithful_preserves_entails` | 源里 Γ 推出 φ，目标里 τΓ 推出 τφ | propext, Quot.sound |
+| `faithful_reflects_entails` | 反过来也成立（同一套世界） | propext, Quot.sound |
+| `faithful_entails_singleton_iff` | 单句推论双向保持 | propext, Quot.sound |
+| `faithful_injective_up_to_equiv` | 翻译撞车则源语句等值（等值意义下单射） | propext |
+| `const_true_not_faithful` | 恒真翻译不保真（源里有一句在某个世界为假即可） | 无 |
+| `same_target_different_fidelity` | 内核只看目标命题：同一句目标命题，一个翻译保真、另一个不保真 | 无 |
+| `fidelity_not_syntactic` | 保真不是句法性质：同一句法映射，换一套源语义就不保真 | 无 |
+| `entails_preservation_requires_faithfulness` | 「推论保持」的前提是保真，没有保真就不成立 | 无 |
+
 ## 编译
 
 ```bash
 LEAN_PATH=. lean -o IdeologyAudit.olean IdeologyAudit.lean
 LEAN_PATH=. lean -o IdeologyParse.olean IdeologyParse.lean
 LEAN_PATH=. lean -o IdeologyCompare.olean IdeologyCompare.lean
+LEAN_PATH=. lean -o IdeologyFidelity.olean IdeologyFidelity.lean
 LEAN_PATH=. lean IdeologyAudit_check.lean
 ```
 
@@ -98,4 +118,4 @@ LEAN_PATH=. lean IdeologyAudit_check.lean
 
 1. 线索词表扩充：目前五张词表是手工小样本，可按语料迭代（仍只证规则性质，不证语义正确）。
 2. 多理论对比样例：目前只有 auditA / auditB 一对，可加第三、第四条理论，看冲突能否定位到更细的桥。
-3. 与解析模块对接：把拆出来的 `Parsed` 列表直接喂给 `Comparison`，形成「文本 → 拆解 → 对比」一条链。
+3. 串成一条链：文本 → 五层拆解 → 多理论对比 → 保真假设（`Faithful`），把「哪些是假设、哪些是定理」分开列清。

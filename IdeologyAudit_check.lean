@@ -1,6 +1,7 @@
 import IdeologyAudit
 import IdeologyParse
 import IdeologyCompare
+import IdeologyFidelity
 
 #print axioms kinds_length
 #print axioms only_theorem_bears_proof
@@ -43,3 +44,15 @@ import IdeologyCompare
 #print axioms IdeologyCompare.bridge_alone_decides_nothing
 #print axioms IdeologyCompare.comparison_conclusion_is_theorem
 #print axioms IdeologyCompare.comparison_rhetoric_not_proofBearing
+-- IdeologyFidelity
+#print axioms IdeologyFidelity.faithful_id
+#print axioms IdeologyFidelity.faithful_comp
+#print axioms IdeologyFidelity.faithful_equiv_iff
+#print axioms IdeologyFidelity.faithful_preserves_entails
+#print axioms IdeologyFidelity.faithful_reflects_entails
+#print axioms IdeologyFidelity.faithful_entails_singleton_iff
+#print axioms IdeologyFidelity.faithful_injective_up_to_equiv
+#print axioms IdeologyFidelity.const_true_not_faithful
+#print axioms IdeologyFidelity.same_target_different_fidelity
+#print axioms IdeologyFidelity.fidelity_not_syntactic
+#print axioms IdeologyFidelity.entails_preservation_requires_faithfulness
