@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推背图秘本卦序对勘表</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f4ecdc;
+  --soft:#e7dcc4;
+  --paper:#fbf6ea;
+  --ink:#1d1811;
+  --ink-soft:#5d5342;
+  --line:#d3c4a5;
+  --accent:#a5381d;
+  --accent-2:#28506b;
+  --warn:#8f610c;
+  --good:#2c6744;
+}
+html{background-color:var(--bg);}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;line-height:1.75;}
+main{max-width:720px;margin:0 auto;padding:30px 20px 60px;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.kicker{margin:0 0 6px;font-size:13px;letter-spacing:.14em;color:var(--accent);}
+h1{margin:0;font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;font-size:30px;line-height:1.3;font-weight:700;}
+figure.open{margin:20px 0 0;}
+figure.open img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:3px;background:var(--paper);}
+figcaption{margin-top:8px;font-size:13.5px;line-height:1.65;color:var(--ink-soft);}
+.lead{margin:22px 0 0;}
+.sec{margin-top:46px;}
+.eyebrow{margin:0 0 4px;font-size:13px;letter-spacing:.1em;color:var(--accent);}
+h2{margin:0 0 12px;font-size:22px;line-height:1.35;font-weight:700;}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px;}
+.tools input{flex:1 1 100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);box-sizing:border-box;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chips button{font:inherit;font-size:14px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);cursor:pointer;}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+.count{margin:0;font-size:13.5px;color:var(--ink-soft);}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--paper);margin-top:10px;}
+table{width:100%;border-collapse:collapse;font-size:16px;}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;}
+thead th{background:var(--soft);font-size:14px;font-weight:600;color:var(--ink-soft);}
+tbody tr:last-child td{border-bottom:0;}
+tr[hidden]{display:none !important;}
+td.num{color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+tr.fill td{background:#f7ecd2;}
+tr.fill td.yuan{color:var(--ink-soft);font-style:normal;}
+.tag{display:inline-block;font-size:12.5px;line-height:1.6;padding:0 6px;margin-right:4px;border-radius:3px;font-weight:600;}
+.tag-pair{color:#fff;background:var(--accent-2);}
+.tag-same{color:#fff;background:var(--accent);}
+.tag-note{color:var(--good);border:1px solid var(--good);}
+.tag-fill{color:var(--warn);border:1px solid var(--warn);}
+.key{margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink-soft);}
+.key li{margin:4px 0;}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+.facts li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);}
+.fact-n{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;min-width:2.4em;}
+.fact-l{flex:1 1 12em;}
+.fact-t{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink-soft);}
+p{margin:0 0 12px;}
+code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:14px;background:var(--soft);padding:1px 4px;border-radius:3px;}
+.endlist{margin:0;padding-left:1.2em;}
+.endlist li{margin:6px 0;}
+a{color:var(--accent-2);}
+@media (min-width:600px){ main{padding:44px 24px 72px;} h1{font-size:34px;} figure.open img{max-width:300px;} }
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<!--
+本页规范
+页面任务=查表核对：秘本 60 象卦序与通行本（金批本）逐位并排，标出重卦、同位、按语自注、补位。
+阅读问题=某一象秘本作什么卦、和通行本同位不同位、是不是重卦、按语有没有自认。
+视觉风格=石印扫描的赭黄纸面 + 墨线表格：暖纸大底、墨黑正文，朱砂与靛青只落在小标记上。
+视觉锚点=一屏可扫的 60 行对勘表与四类标记（重·n / 同 / 注 / 补）。
+配色推演=大底取石印纸色的浅淡化 #f4ecdc，软底 #e7dcc4 作表头与代码底，墨 #1d1811；朱砂 #a5381d 标「与通行本同位」，靛青 #28506b 标「重卦」，二者为对照色；赭黄 #8f610c 只标「补位」这一处边界，墨绿 #2c6744 只标「按语自注」。均自拟，非任何品牌色板。
+本页版式=对照表（主段）+ 细线词条（计数与定理）+ 页末来源限制句。
+栏目标=石印本对勘
+开场媒介=真图单图（第六十圖扫描裁切，证明「有图无辞」）
+图下主张=第六十圖只有图、没有占辞：秘本 60 图只存 59 象正文，第 60 象卦名只能据通行本末象补位为「咸」。
+本页附属=页末来源与边界句，挂在末段。
+首屏冒险=开场真图。
+示意角色=表格标记系统用 HTML/CSS 文本块；开场真图为扫描件。
+-->
+<main>
+<header>
+  <p class="kicker">石印本对勘</p>
+  <h1>推背图秘本卦序对勘表</h1>
+</header>
+
+<figure class="open">
+  <img src="fig60.png" alt="秘本推背图第六十图：两人并立于蕉叶旁，页面上方题「第六十圖」" width="550" height="860">
+  <figcaption>第六十圖只有图、没有占辞：秘本 60 图只存 59 象正文，第 60 象的卦名只能据通行本末象补位为「咸」。</figcaption>
+</figure>
+
+<p class="lead">下表把秘本（1911 石印本）的 60 象卦序与通行本（金批本）逐位并排：左列是秘本，右列是通行本同一象号下的卦。每行至多四类标记——<strong>重</strong>＝同卦异象（数字是配对象号），<strong>同</strong>＝与通行本同位，<strong>注</strong>＝按语自认重卦，<strong>补</strong>＝非秘本原字。</p>
+
+<section class="sec">
+  <p class="eyebrow">01 · 对勘</p>
+  <h2>60 象逐位对照</h2>
+  <div class="tools">
+    <label for="q" style="position:absolute;left:-9999px">按象号或卦名查</label>
+    <input id="q" type="search" inputmode="search" placeholder="按象号或卦名查，例：17 / 咸 / 蹇" autocomplete="off">
+    <div class="chips" role="group" aria-label="筛选">
+      <button type="button" data-mode="all" aria-pressed="true">全部 60</button>
+      <button type="button" data-mode="pair" aria-pressed="false">重卦 18</button>
+      <button type="button" data-mode="same" aria-pressed="false">同位 2</button>
+      <button type="button" data-mode="note" aria-pressed="false">自注 2</button>
+      <button type="button" data-mode="fill" aria-pressed="false">补位 1</button>
+    </div>
+    <p class="count" id="count" aria-live="polite">显示 60 / 60 象</p>
+  </div>
+  <div class="tablewrap">
+    <table id="tb">
+      <thead>
+        <tr><th scope="col">象</th><th scope="col">秘本卦</th><th scope="col">三元</th><th scope="col">通行本同位</th><th scope="col">标记</th></tr>
+      </thead>
+      <tbody>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="1 革 乾 上元"><td class="num">1</td><td class="gua">革</td><td class="yuan">上元</td><td class="tong">乾</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="2 豫 姤 中元"><td class="num">2</td><td class="gua">豫</td><td class="yuan">中元</td><td class="tong">姤</td><td class="tags"></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="3 蛊 遁 中元"><td class="num">3</td><td class="gua">蛊</td><td class="yuan">中元</td><td class="tong">遁</td><td class="tags"><span class="tag tag-pair">重·4</span></td></tr>
+<tr data-pair="1" data-same="0" data-note="1" data-fill="0" data-search="4 蛊 否 中元"><td class="num">4</td><td class="gua">蛊</td><td class="yuan">中元</td><td class="tong">否</td><td class="tags"><span class="tag tag-pair">重·3</span><span class="tag tag-note">注</span></td></tr>
+<tr data-pair="0" data-same="1" data-note="0" data-fill="0" data-search="5 观 观 中元" class="same"><td class="num">5</td><td class="gua">观</td><td class="yuan">中元</td><td class="tong">观</td><td class="tags"><span class="tag tag-same">同</span></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="6 噬嗑 剥 下元"><td class="num">6</td><td class="gua">噬嗑</td><td class="yuan">下元</td><td class="tong">剥</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="7 贲 晋 上元"><td class="num">7</td><td class="gua">贲</td><td class="yuan">上元</td><td class="tong">晋</td><td class="tags"></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="8 剥 大有 中元"><td class="num">8</td><td class="gua">剥</td><td class="yuan">中元</td><td class="tong">大有</td><td class="tags"><span class="tag tag-pair">重·9</span></td></tr>
+<tr data-pair="1" data-same="0" data-note="1" data-fill="0" data-search="9 剥 坎 中元"><td class="num">9</td><td class="gua">剥</td><td class="yuan">中元</td><td class="tong">坎</td><td class="tags"><span class="tag tag-pair">重·8</span><span class="tag tag-note">注</span></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="10 无妄 节 中元"><td class="num">10</td><td class="gua">无妄</td><td class="yuan">中元</td><td class="tong">节</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="11 大畜 屯 中元"><td class="num">11</td><td class="gua">大畜</td><td class="yuan">中元</td><td class="tong">屯</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="12 颐 既济 下元"><td class="num">12</td><td class="gua">颐</td><td class="yuan">下元</td><td class="tong">既济</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="13 大过 革 上元"><td class="num">13</td><td class="gua">大过</td><td class="yuan">上元</td><td class="tong">革</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="14 中孚 丰 中元"><td class="num">14</td><td class="gua">中孚</td><td class="yuan">中元</td><td class="tong">丰</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="15 小过 明夷 下元"><td class="num">15</td><td class="gua">小过</td><td class="yuan">下元</td><td class="tong">明夷</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="16 恒 师 中元"><td class="num">16</td><td class="gua">恒</td><td class="yuan">中元</td><td class="tong">师</td><td class="tags"></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="17 咸 艮 上元"><td class="num">17</td><td class="gua">咸</td><td class="yuan">上元</td><td class="tong">艮</td><td class="tags"><span class="tag tag-pair">重·60</span></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="18 乾 贲 下元"><td class="num">18</td><td class="gua">乾</td><td class="yuan">下元</td><td class="tong">贲</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="19 大壮 大畜 上元"><td class="num">19</td><td class="gua">大壮</td><td class="yuan">上元</td><td class="tong">大畜</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="20 睽 损 中元"><td class="num">20</td><td class="gua">睽</td><td class="yuan">中元</td><td class="tong">损</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="21 屯 睽 中元"><td class="num">21</td><td class="gua">屯</td><td class="yuan">中元</td><td class="tong">睽</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="22 比 履 下元"><td class="num">22</td><td class="gua">比</td><td class="yuan">下元</td><td class="tong">履</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="23 蒙 中孚 上元"><td class="num">23</td><td class="gua">蒙</td><td class="yuan">上元</td><td class="tong">中孚</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="24 需 渐 上元"><td class="num">24</td><td class="gua">需</td><td class="yuan">上元</td><td class="tong">渐</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="25 小畜 震 下元"><td class="num">25</td><td class="gua">小畜</td><td class="yuan">下元</td><td class="tong">震</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="26 履 豫 中元"><td class="num">26</td><td class="gua">履</td><td class="yuan">中元</td><td class="tong">豫</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="27 泰 解 下元"><td class="num">27</td><td class="gua">泰</td><td class="yuan">下元</td><td class="tong">解</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="28 姤 恒 上元"><td class="num">28</td><td class="gua">姤</td><td class="yuan">上元</td><td class="tong">恒</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="29 萃 升 中元"><td class="num">29</td><td class="gua">萃</td><td class="yuan">中元</td><td class="tong">升</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="30 升 井 上元"><td class="num">30</td><td class="gua">升</td><td class="yuan">上元</td><td class="tong">井</td><td class="tags"></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="31 震 大过 下元"><td class="num">31</td><td class="gua">震</td><td class="yuan">下元</td><td class="tong">大过</td><td class="tags"><span class="tag tag-pair">重·36</span></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="32 谦 随 中元"><td class="num">32</td><td class="gua">谦</td><td class="yuan">中元</td><td class="tong">随</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="33 井 巽 下元"><td class="num">33</td><td class="gua">井</td><td class="yuan">下元</td><td class="tong">巽</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="34 困 小畜 上元"><td class="num">34</td><td class="gua">困</td><td class="yuan">上元</td><td class="tong">小畜</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="35 鼎 家人 中元"><td class="num">35</td><td class="gua">鼎</td><td class="yuan">中元</td><td class="tong">家人</td><td class="tags"></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="36 震 益 下元"><td class="num">36</td><td class="gua">震</td><td class="yuan">下元</td><td class="tong">益</td><td class="tags"><span class="tag tag-pair">重·31</span></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="37 艮 无妄 上元"><td class="num">37</td><td class="gua">艮</td><td class="yuan">上元</td><td class="tong">无妄</td><td class="tags"><span class="tag tag-pair">重·38</span></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="38 艮 噬嗑 上元"><td class="num">38</td><td class="gua">艮</td><td class="yuan">上元</td><td class="tong">噬嗑</td><td class="tags"><span class="tag tag-pair">重·37</span></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="39 归妹 颐 下元"><td class="num">39</td><td class="gua">归妹</td><td class="yuan">下元</td><td class="tong">颐</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="40 丰 蛊 上元"><td class="num">40</td><td class="gua">丰</td><td class="yuan">上元</td><td class="tong">蛊</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="41 复 离 中元"><td class="num">41</td><td class="gua">复</td><td class="yuan">中元</td><td class="tong">离</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="42 巽 旅 下元"><td class="num">42</td><td class="gua">巽</td><td class="yuan">下元</td><td class="tong">旅</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="43 兑 鼎 上元"><td class="num">43</td><td class="gua">兑</td><td class="yuan">上元</td><td class="tong">鼎</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="44 涣 未济 中元"><td class="num">44</td><td class="gua">涣</td><td class="yuan">中元</td><td class="tong">未济</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="45 节 蒙 下元"><td class="num">45</td><td class="gua">节</td><td class="yuan">下元</td><td class="tong">蒙</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="46 坎 涣 上元"><td class="num">46</td><td class="gua">坎</td><td class="yuan">上元</td><td class="tong">涣</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="47 离 讼 中元"><td class="num">47</td><td class="gua">离</td><td class="yuan">中元</td><td class="tong">讼</td><td class="tags"></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="48 既济 同人 下元"><td class="num">48</td><td class="gua">既济</td><td class="yuan">下元</td><td class="tong">同人</td><td class="tags"><span class="tag tag-pair">重·49</span></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="49 既济 坤 上元"><td class="num">49</td><td class="gua">既济</td><td class="yuan">上元</td><td class="tong">坤</td><td class="tags"><span class="tag tag-pair">重·48</span></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="50 损 复 中元"><td class="num">50</td><td class="gua">损</td><td class="yuan">中元</td><td class="tong">复</td><td class="tags"><span class="tag tag-pair">重·51</span></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="51 损 临 上元"><td class="num">51</td><td class="gua">损</td><td class="yuan">上元</td><td class="tong">临</td><td class="tags"><span class="tag tag-pair">重·50</span></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="52 益 泰 下元"><td class="num">52</td><td class="gua">益</td><td class="yuan">下元</td><td class="tong">泰</td><td class="tags"></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="53 坤 大壮 下元"><td class="num">53</td><td class="gua">坤</td><td class="yuan">下元</td><td class="tong">大壮</td><td class="tags"><span class="tag tag-pair">重·54</span></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="54 坤 夬 下元"><td class="num">54</td><td class="gua">坤</td><td class="yuan">下元</td><td class="tong">夬</td><td class="tags"><span class="tag tag-pair">重·53</span></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="55 明夷 需 中元"><td class="num">55</td><td class="gua">明夷</td><td class="yuan">中元</td><td class="tong">需</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="56 家人 比 下元"><td class="num">56</td><td class="gua">家人</td><td class="yuan">下元</td><td class="tong">比</td><td class="tags"></td></tr>
+<tr data-pair="0" data-same="0" data-note="0" data-fill="0" data-search="57 讼 兑 中元"><td class="num">57</td><td class="gua">讼</td><td class="yuan">中元</td><td class="tong">兑</td><td class="tags"></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="58 蹇 困 下元"><td class="num">58</td><td class="gua">蹇</td><td class="yuan">下元</td><td class="tong">困</td><td class="tags"><span class="tag tag-pair">重·59</span></td></tr>
+<tr data-pair="1" data-same="0" data-note="0" data-fill="0" data-search="59 蹇 萃 下元"><td class="num">59</td><td class="gua">蹇</td><td class="yuan">下元</td><td class="tong">萃</td><td class="tags"><span class="tag tag-pair">重·58</span></td></tr>
+<tr data-pair="1" data-same="1" data-note="0" data-fill="1" data-search="60 咸 咸 佚" class="fill same"><td class="num">60</td><td class="gua">咸</td><td class="yuan">佚</td><td class="tong">咸</td><td class="tags"><span class="tag tag-pair">重·17</span><span class="tag tag-same">同</span><span class="tag tag-fill">补</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="key">
+    <li>「重·n」＝与第 n 象同卦；共 9 对、18 行。</li>
+    <li>「同」＝该象号的卦与通行本一致；全表只有象 5（观）与象 60（咸）。</li>
+    <li>「注」＝按语里自己写明「同前」；只有象 4、象 9。</li>
+    <li>「补」＝第六十象，卦名取通行本末象，三元无据记「佚」。</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <p class="eyebrow">02 · 数字</p>
+  <h2>八条计数，各对一条 Lean 定理</h2>
+  <ul class="facts">
+    <li><span class="fact-n">60 / 59</span><span class="fact-l">存图 60 幅，正文 59 象（第 60 象为补位）</span><span class="fact-t">miBen_length · miBenFilled_length</span></li>
+    <li><span class="fact-n">51</span><span class="fact-l">去重后只剩 51 卦</span><span class="fact-t">miBen_distinct</span></li>
+    <li><span class="fact-n">9</span><span class="fact-l">重卦 9 对（蛊、剥、咸、震、艮、既济、损、坤、蹇）</span><span class="fact-t">miBenFilled_pairs</span></li>
+    <li><span class="fact-n">2</span><span class="fact-l">与通行本同位只有象 5 观、象 60 咸</span><span class="fact-t">miBenFilled_vs_tongxing</span></li>
+    <li><span class="fact-n">2</span><span class="fact-l">按语自认重卦只有象 4、象 9，其余 7 对未自注</span><span class="fact-t">miBenSelfNote_all</span></li>
+    <li><span class="fact-n">13</span><span class="fact-l">通行本前 60 用过、秘本没用到的卦</span><span class="fact-t">miBen_unused_count</span></li>
+    <li><span class="fact-n">17 / 22 / 20</span><span class="fact-l">三元分布：上元、中元、下元</span><span class="fact-t">miBen_yuan</span></li>
+    <li><span class="fact-n">4</span><span class="fact-l">通行本缺的蹇、谦、小过、归妹，秘本全有</span><span class="fact-t">miBen_has_tongxing_missing</span></li>
+  </ul>
+</section>
+
+<section class="sec">
+  <p class="eyebrow">03 · 异文</p>
+  <h2>第 5 象：臥地觀 / 風地觀</h2>
+  <p>第 5 象秘本原文作「中元甲子臥地觀卦」，通行本作「風地觀」。扫描放大核对，字形确为「臥」；表内该行按秘本记「观」。这一条记在 <code>yiWen</code>，共 1 条。</p>
+</section>
+
+<section class="sec">
+  <p class="eyebrow">04 · 缺卦</p>
+  <h2>两边都没用到的 13 卦</h2>
+  <p>秘本 51 卦（去重）加上这 13 卦正好是六十四卦：遁、否、晋、大有、师、渐、解、随、旅、未济、同人、临、夬。</p>
+</section>
+
+<section class="sec">
+  <p class="eyebrow">附 · 来源与边界</p>
+  <h2>底本、补位与验证</h2>
+  <ul class="endlist">
+    <li>底本：1911 石印本《推背图》，澳大利亚国立大学图书馆藏，JSTOR 扫描，CC BY 4.0；存 60 图、59 象正文，第六十象正文叶佚。</li>
+    <li>通行本：金批本，卦取京房八宫卦序前 60。</li>
+    <li>第 60 象（咸）是补位，三元记「佚」，不算秘本原字。</li>
+    <li>形式化：纯 core Lean 4.36，零 sorry，无自造 <code>axiom</code>，公理面仅 propext / Quot.sound / Classical.choice；源码见 <a href="https://github.com/Boldmadman/philosophical-lean">github.com/Boldmadman/philosophical-lean</a> 的 <code>tuibei</code> 目录。</li>
+    <li>本表只比卦序，不涉及谶语、颂诗与图画的语义校勘。</li>
+  </ul>
+</section>
+</main>
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var count = document.getElementById('count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#tb tbody tr'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chips button'));
+  var mode = 'all';
+  function apply() {
+    var term = q.value.trim();
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var ok = (mode === 'all') || (r.getAttribute('data-' + mode) === '1');
+      if (ok && term) { ok = r.getAttribute('data-search').indexOf(term) !== -1; }
+      r.hidden = !ok;
+      if (ok) shown++;
+    }
+    count.textContent = '显示 ' + shown + ' / 60 象';
+  }
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-mode');
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>
