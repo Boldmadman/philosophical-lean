@@ -2,6 +2,7 @@ import IdeologyAudit
 import IdeologyParse
 import IdeologyCompare
 import IdeologyFidelity
+import IdeologyPipeline
 
 #print axioms kinds_length
 #print axioms only_theorem_bears_proof
@@ -56,3 +57,16 @@ import IdeologyFidelity
 #print axioms IdeologyFidelity.same_target_different_fidelity
 #print axioms IdeologyFidelity.fidelity_not_syntactic
 #print axioms IdeologyFidelity.entails_preservation_requires_faithfulness
+-- IdeologyPipeline
+#print axioms IdeologyPipeline.mem_proofObligations_iff
+#print axioms IdeologyPipeline.proofObligations_subset
+#print axioms IdeologyPipeline.proofObligations_all_theorem
+#print axioms IdeologyPipeline.proofObligations_length_le
+#print axioms IdeologyPipeline.report_obligations_subset
+#print axioms IdeologyPipeline.report_obligations_all_theorem
+#print axioms IdeologyPipeline.report_parsed_length
+#print axioms IdeologyPipeline.pipeline_summary
+#print axioms IdeologyPipeline.chain_breaks_without_faithful
+#print axioms IdeologyPipeline.ledger_has_proved_and_assumed
+#print axioms IdeologyPipeline.ledger_counts
+#print axioms IdeologyPipeline.assumed_stations_are_not_proved

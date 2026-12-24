@@ -1,6 +1,6 @@
 # Philosophical Lean · 论证结构审计（IdeologyAudit）
 
-把哲学／意识形态论证的结构做成可编译、可审计的 Lean 模块：五层主张分类、公理层冲突定位、共享桥标记、翻译保真。
+把哲学／意识形态论证的结构做成可编译、可审计的 Lean 模块：五层主张分类、公理层冲突定位、共享桥标记、翻译保真、四站串联。
 不裁决价值对错，只把前提、公理、推理、边界显式化。
 
 纯 core Lean 4.36，零 sorry，无自造 `axiom`，公理面在 {propext, Quot.sound, Classical.choice} 内。
@@ -20,7 +20,11 @@
 - `IdeologyFidelity.lean` —— 翻译保真（2026-12-24 第四刀）：自然语言 → 形式陈述这一步的对错内核管不到，本模块把它做成对象。
   `Language`（语句类型 + 逐世界真假）、`Faithful`（翻译保真）、`Equiv`、`Entails`；11 条定理：
   保真带来的好处（恒等、复合、等值双向保持、推论双向保持、等值意义下单射）+ 三道边界（恒真翻译不保真、内核只看目标命题、保真不是句法性质）+ 保真只能作假设。
-- `IdeologyAudit_check.lean` —— `#print axioms` 检查（主模块 11 条 + 解析模块 12 条 + 对比模块 16 条 + 保真模块 11 条）。
+- `IdeologyPipeline.lean` —— 一条链（2026-12-24 第五刀）：文本 → 五层拆解 → 多理论对比 → 保真假设。
+  `proofObligations`（只留定理类句子）、`Report` / `report`（跑前两站）、`ledger`（台账：已证 3 站、条件句 1 站、假设 3 站）；
+  12 条定理：清单恰为定理类且是子集不更长、产物保长、`pipeline_summary` 四站合一、
+  `chain_breaks_without_faithful` 抽掉保真推论保持就断、台账计数与「假设不承担证明」。
+- `IdeologyAudit_check.lean` —— `#print axioms` 检查（主模块 11 条 + 解析模块 12 条 + 对比模块 16 条 + 保真模块 11 条 + 串联模块 12 条）。
 - `IdeologyAudit_v0.lean` —— 初稿（带全局 `axiom`，能编译，但环境不一致：`boom : False` 可证）。
 - `IdeologyAudit_v1.lean` —— 第一版修正稿（无 axiom 参数化）；主模块是它的整理版。
 - `IdeologyAudit_boundary_probe.lean` —— 边界探针（2026-12-24）：最小公式语言 + 推演关系 `Derives` + 反模型，
@@ -104,6 +108,31 @@
 | `fidelity_not_syntactic` | 保真不是句法性质：同一句法映射，换一套源语义就不保真 | 无 |
 | `entails_preservation_requires_faithfulness` | 「推论保持」的前提是保真，没有保真就不成立 | 无 |
 
+## 一条链（IdeologyPipeline）
+
+| 定理 | 内容 | 公理面 |
+|---|---|---|
+| `mem_proofObligations_iff` | 证明义务清单恰是「拆解结果里标签为定理」的句子 | propext |
+| `proofObligations_subset` / `proofObligations_all_theorem` | 清单是子集，且只含定理类 | propext |
+| `proofObligations_length_le` | 清单不比拆解结果更长 | propext |
+| `report_obligations_subset` / `report_obligations_all_theorem` / `report_parsed_length` | 产物的三条性质 | propext, Classical.choice, Quot.sound |
+| `pipeline_summary` | 四站合一：拆解只放行定理类；共享桥下两公理不可同取；推论跨语言靠保真 | propext, Classical.choice, Quot.sound |
+| `chain_breaks_without_faithful` | 抽掉保真假设，推论保持不成立 | 无 |
+| `ledger_has_proved_and_assumed` / `ledger_counts` | 台账里已证 3、条件句 1、假设 3 | 无 |
+| `assumed_stations_are_not_proved` | 标成假设的站不承担证明义务 | 无 |
+
+台账（`ledger`）：
+
+| 站 | 状态 | 说明 |
+|---|---|---|
+| 五层拆解规则 | 已证 | 优先级、穷尽性、保序保长 |
+| 证明义务清单 | 已证 | 恰为定理类句子 |
+| 多理论冲突 | 已证 | 共享桥下两条价值公理不可同取 |
+| 推论跨语言保持 | 条件句 | 前提是翻译保真 |
+| 翻译保真 | 假设 | 内核证不了，须外部语义对照 |
+| 分类在语义上正确 | 假设 | 句法规则只证规则性质 |
+| 价值公理本身 | 假设 | 不裁决对错 |
+
 ## 编译
 
 ```bash
@@ -111,6 +140,7 @@ LEAN_PATH=. lean -o IdeologyAudit.olean IdeologyAudit.lean
 LEAN_PATH=. lean -o IdeologyParse.olean IdeologyParse.lean
 LEAN_PATH=. lean -o IdeologyCompare.olean IdeologyCompare.lean
 LEAN_PATH=. lean -o IdeologyFidelity.olean IdeologyFidelity.lean
+LEAN_PATH=. lean -o IdeologyPipeline.olean IdeologyPipeline.lean
 LEAN_PATH=. lean IdeologyAudit_check.lean
 ```
 
@@ -118,4 +148,4 @@ LEAN_PATH=. lean IdeologyAudit_check.lean
 
 1. 线索词表扩充：目前五张词表是手工小样本，可按语料迭代（仍只证规则性质，不证语义正确）。
 2. 多理论对比样例：目前只有 auditA / auditB 一对，可加第三、第四条理论，看冲突能否定位到更细的桥。
-3. 串成一条链：文本 → 五层拆解 → 多理论对比 → 保真假设（`Faithful`），把「哪些是假设、哪些是定理」分开列清。
+3. 外部对照接口：把台账里的「翻译保真」假设换成可检验的语义对照表。
