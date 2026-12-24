@@ -1,0 +1,101 @@
+# Philosophical Lean · 论证结构审计（IdeologyAudit）
+
+把哲学／意识形态论证的结构做成可编译、可审计的 Lean 模块：五层主张分类、公理层冲突定位、共享桥标记。
+不裁决价值对错，只把前提、公理、推理、边界显式化。
+
+纯 core Lean 4.36，零 sorry，无自造 `axiom`，公理面在 {propext, Quot.sound, Classical.choice} 内。
+
+## 文件
+
+- `IdeologyAudit.lean` —— 主模块（纯 core Lean 4.36，零 sorry，无 axiom，公理面 {propext}）：
+  五层分类 `ClaimKind`（定义／经验断言／价值公理／定理／修辞）、`Claim`、`Claim.proofBearing`、
+  共享桥 `Excludes (E F : Prop) := E → ¬ F`、`Audit` 记录与 `auditA`／`auditB` 两条样例。
+- `IdeologyParse.lean` —— 解析规则（待办②，2026-12-24）：自然语言论证 → 五层拆解。
+  `hit`（线索词命中）、五张线索词表（定义／修辞／价值公理／经验断言／定理）、
+  `classify : String → Option ClaimKind`（优先级链：定义 > 修辞 > 价值公理 > 经验断言 > 定理 > 未识别）、
+  `Parsed`、`decompose : List String → List Parsed`，末尾 `#eval` 六条样例 + 一条整段拆解演示。
+- `IdeologyCompare.lean` —— 多理论对比（待办③，2026-12-24）：`auditA` / `auditB` 的冲突定位形式化。
+  `Comparison`（两条审计记录 + 各自语义价值公理 + 共享桥 `Excludes E F`）、`comparisonAB`；
+  16 条定理证记录层同构、共享桥同一、冲突对称、判决三分（只 A／只 B／都不取相容，都取不可能）、对比结论仍是定理类主张。
+- `IdeologyAudit_check.lean` —— `#print axioms` 检查（主模块 11 条 + 解析模块 12 条 + 对比模块 16 条）。
+- `IdeologyAudit_v0.lean` —— 初稿（带全局 `axiom`，能编译，但环境不一致：`boom : False` 可证）。
+- `IdeologyAudit_v1.lean` —— 第一版修正稿（无 axiom 参数化）；主模块是它的整理版。
+- `IdeologyAudit_boundary_probe.lean` —— 边界探针（2026-12-24）：最小公式语言 + 推演关系 `Derives` + 反模型，
+  证明 `not_derives_neg_f : ¬ Derives [e, f] (neg f)`（用反模型 e=真,f=真 排除），正例 `derives_neg_f_with_bridge`；
+  仅证声性，公理面 {propext}。
+
+## 解析规则（IdeologyParse）
+
+线索词表：
+- 定义：定义为／是指／即指／记作
+- 修辞：口号／号召／坚信／！
+- 价值公理：应当／必须／值得／优先／公平
+- 经验断言：数据／统计／史料／实验／调查／观测
+- 定理：因此／所以／推出／由此
+
+只证规则本身的性质，不证「分类在语义上正确」：
+
+| 定理 | 内容 | 公理面 |
+|---|---|---|
+| `classify_def` / `classify_rhet` / `classify_val` / `classify_emp` / `classify_thm` / `classify_none` | 优先级链：前级未命中，后级才生效（6 条） | propext, Classical.choice, Quot.sound |
+| `classify_mem_kinds` | 命中时标签必在五类里（穷尽性） | 同上 |
+| `classify_rhetoric_not_proof` | 修辞类不承担证明义务 | 同上 |
+| `decompose_length` | 拆解保长 | 同上 |
+| `decompose_text` | 拆解保序、不改原文 | 同上 |
+| `decompose_kinds` | 拆出的每条只可能「未识别」或落在五类内 | 同上 |
+| `parsed_proofBearing_iff` | 拆解后只有标成定理的句子带证明义务 | propext |
+
+注：凡陈述里出现 `String` 的定理，公理面都带 `Classical.choice`、`Quot.sound`——这是 core Lean 的 `String` 实现本身引入的，在既定白名单内；不含 String 的 `parsed_proofBearing_iff` 仍只带 propext。
+
+样例（`#eval` 输出）：
+`效率是指产出与投入之比` → definition；`效率优先！` → rhetoric（修辞优先于价值词）；
+`公平必须优先` → valueAxiom；`实验数据支持该结论` → empirical；`由此推出结论` → theorem；
+`这是一句普通的话` → none（未识别，交人工）。
+
+## 钉死的定理（主模块）
+
+| 定理 | 内容 | 公理面 |
+|---|---|---|
+| `kinds_length` | 五类标签恰五条 | 无 |
+| `only_theorem_bears_proof` | `proofBearing = true ↔ kind = .theorem` | propext |
+| `rhetoric_not_proof` | `.rhetoric` 不进证明 | propext |
+| `excludes_swap` | 共享桥可反向读 | 无 |
+| `no_joint_theory` | 两公理 + 共享桥不可同时成立 | 无 |
+| `conflict_at_axiom_layer` | 同上，显式 False 形式 | 无 |
+| `theoryA_consistent` | 单边自洽（有模型） | 无 |
+| `axioms_coexist_without_bridge` | 无桥时两公理可共存 | 无 |
+| `unprovedBoundary_holds` | 未证边界命题可证（∃ E F, Excludes E F ∧ ¬ E） | 无 |
+| `auditA_boundary` / `auditB_boundary` | 两条审计记录的 `unprovedBoundary`（Prop）可证 | 无 |
+
+## 多理论对比（IdeologyCompare）
+
+| 定理 | 内容 | 公理面 |
+|---|---|---|
+| `audits_same_kind_structure` | 两条记录的五层标签序列一致 | 无 |
+| `auditA_one_theorem_claim` / `auditB_one_theorem_claim` | 各恰有一条定理类主张 | 无 |
+| `audits_one_proofBearing_claim` | 承担证明义务的主张各恰一条 | propext |
+| `audits_one_valueAxiom_each` | 各只挂一条价值公理 | 无 |
+| `comparison_no_joint` | 两边价值公理不可同取 | 无 |
+| `comparison_conflict_symm` | 冲突对称（E→¬F 且 F→¬E） | 无 |
+| `comparison_shared_bridge` | 共享桥同一：可反向读 | 无 |
+| `comparisonAB_no_joint` | 标准对比：`¬ (E ∧ F)` | 无 |
+| `only_A_consistent` / `only_B_consistent` / `neither_consistent` | 只 A／只 B／都不取，三种均可共存 | 无 |
+| `verdict_trichotomy` | 三种共存 + 第四种（都取）不可能 | 无 |
+| `bridge_alone_decides_nothing` | 桥本身不裁决任何一条公理 | 无 |
+| `comparison_conclusion_is_theorem` | 对比结论 `¬(E∧F)` 属定理类，承担证明义务 | propext |
+| `comparison_rhetoric_not_proofBearing` | 两边都有的口号不承担证明义务 | propext |
+
+## 编译
+
+```bash
+LEAN_PATH=. lean -o IdeologyAudit.olean IdeologyAudit.lean
+LEAN_PATH=. lean -o IdeologyParse.olean IdeologyParse.lean
+LEAN_PATH=. lean -o IdeologyCompare.olean IdeologyCompare.lean
+LEAN_PATH=. lean IdeologyAudit_check.lean
+```
+
+## 后续方向
+
+1. 线索词表扩充：目前五张词表是手工小样本，可按语料迭代（仍只证规则性质，不证语义正确）。
+2. 多理论对比样例：目前只有 auditA / auditB 一对，可加第三、第四条理论，看冲突能否定位到更细的桥。
+3. 与解析模块对接：把拆出来的 `Parsed` 列表直接喂给 `Comparison`，形成「文本 → 拆解 → 对比」一条链。
