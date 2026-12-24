@@ -254,6 +254,53 @@ theorem miBenSelfNote_all : miBenSelfNote.all (fun n => n == 4 || n == 9) = true
 
 theorem miBenSelfNote_lt_pairs : miBenSelfNote.length < 9 := by decide
 
+/-- 八宫名（与 baGongNames 的 8 段对齐：每宫 8 卦） -/
+def gongNames : List String := ["乾","坎","艮","震","巽","离","坤","兑"]
+
+/-- 卦（或宫名）所属宫的下标 0..7：在 baGongNames 里的位置除以 8 -/
+def gongOf (g : String) : Nat := baGongNames.idxOf g / 8
+
+/-- 未用 13 卦在通行本里的象号（按通行本序） -/
+def miBenUnusedPos : List (Nat × String) :=
+  [(3, "遁"), (4, "否"), (7, "晋"), (8, "大有"), (16, "师"), (24, "渐"),
+   (27, "解"), (32, "随"), (42, "旅"), (44, "未济"), (48, "同人"), (51, "临"), (54, "夬")]
+
+theorem miBenUnusedPos_length : miBenUnusedPos.length = 13 := by decide
+
+/-- 这 13 条就是 miBenUnused，顺序一致 -/
+theorem miBenUnusedPos_eq : miBenUnusedPos.map (fun t => t.2) = miBenUnused := by decide
+
+/-- 第 k 宫被秘本用到的卦数（去重 51 卦） -/
+def gongUsed (k : Nat) : Nat :=
+  (miBenGua.eraseDups.filter (fun x => gongOf x == k)).length
+
+/-- 第 k 宫没被用到的卦数 -/
+def gongUnused (k : Nat) : Nat := 8 - gongUsed k
+
+def gongUsedList : List Nat := (List.range 8).map gongUsed
+def gongUnusedList : List Nat := (List.range 8).map gongUnused
+
+/-- 每宫用卦数：巽、兑两宫 8 卦全用，乾宫只用 4 卦 -/
+theorem gongUsed_counts : gongUsedList = [4, 7, 7, 6, 8, 5, 6, 8] := by decide
+
+/-- 每宫未用卦数：乾 4、离 3、震 2、坤 2、坎 1、艮 1，巽兑 0；合计 13 -/
+theorem gongUnused_counts : gongUnusedList = [4, 1, 1, 2, 0, 3, 2, 0] := by decide
+
+/-- 第 k 宫第 y 元的象数（第 60 象三元佚，不计） -/
+def yuanGong (y : String) (k : Nat) : Nat :=
+  (miBen.filter (fun t => t.2.1 == y && gongOf t.2.2 == k)).length
+
+def yuanGongList (y : String) : List Nat := (List.range 8).map (yuanGong y)
+
+theorem yuanGong_shang : yuanGongList "上元" = [1, 4, 4, 2, 0, 1, 2, 3] := by decide
+theorem yuanGong_zhong : yuanGongList "中元" = [3, 2, 5, 2, 3, 4, 1, 2] := by decide
+theorem yuanGong_xia : yuanGongList "下元" = [1, 2, 0, 3, 6, 0, 4, 4] := by decide
+
+theorem yuanGong_sum :
+    (yuanGongList "上元").foldr (· + ·) 0 = 17 ∧
+    (yuanGongList "中元").foldr (· + ·) 0 = 22 ∧
+    (yuanGongList "下元").foldr (· + ·) 0 = 20 := by decide
+
 end Tuibei
 
 
@@ -276,3 +323,10 @@ end Tuibei
 #print axioms Tuibei.miBenFu_is_last
 #print axioms Tuibei.yiWen_length
 #print axioms Tuibei.miBenSelfNote_all
+#print axioms Tuibei.miBenUnusedPos_eq
+#print axioms Tuibei.gongUsed_counts
+#print axioms Tuibei.gongUnused_counts
+#print axioms Tuibei.yuanGong_shang
+#print axioms Tuibei.yuanGong_zhong
+#print axioms Tuibei.yuanGong_xia
+#print axioms Tuibei.yuanGong_sum

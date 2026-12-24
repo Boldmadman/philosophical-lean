@@ -63,6 +63,16 @@ code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:14px;backgr
 .endlist{margin:0;padding-left:1.2em;}
 .endlist li{margin:6px 0;}
 a{color:var(--accent-2);}
+
+table.matrix td,table.matrix th{text-align:center;font-variant-numeric:tabular-nums;}
+table.matrix tbody th{text-align:left;font-weight:600;}
+table.matrix tr.tot td,table.matrix tr.tot th{font-weight:700;background:var(--soft);}
+.note{font-size:14px;color:var(--ink-soft);}
+.figcap{font-size:13px;color:var(--ink-soft);margin:6px 0 0;}
+.bars{margin:16px 0 0;}
+.bar{display:flex;justify-content:space-between;gap:8px;margin:10px 0 0;font-size:14px;}
+.track{height:10px;margin-top:3px;background:var(--soft);border-radius:5px;overflow:hidden;}
+.track i{display:block;height:100%;background:var(--accent-2);border-radius:5px;}
 @media (min-width:600px){ main{padding:44px 24px 72px;} h1{font-size:34px;} figure.open img{max-width:300px;} }
 </style>
 </head>
@@ -74,7 +84,7 @@ a{color:var(--accent-2);}
 视觉风格=石印扫描的赭黄纸面 + 墨线表格：暖纸大底、墨黑正文，朱砂与靛青只落在小标记上。
 视觉锚点=一屏可扫的 60 行对勘表与四类标记（重·n / 同 / 注 / 补）。
 配色推演=大底取石印纸色的浅淡化 #f4ecdc，软底 #e7dcc4 作表头与代码底，墨 #1d1811；朱砂 #a5381d 标「与通行本同位」，靛青 #28506b 标「重卦」，二者为对照色；赭黄 #8f610c 只标「补位」这一处边界，墨绿 #2c6744 只标「按语自注」。均自拟，非任何品牌色板。
-本页版式=对照表（主段）+ 细线词条（计数与定理）+ 页末来源限制句。
+本页版式=对照表（主段）+ 细线词条（计数与定理）+ 横条图与热格表（卦宫分布）+ 页末来源限制句。
 栏目标=石印本对勘
 开场媒介=真图单图（第六十圖扫描裁切，证明「有图无辞」）
 图下主张=第六十圖只有图、没有占辞：秘本 60 图只存 59 象正文，第 60 象卦名只能据通行本末象补位为「咸」。
@@ -189,7 +199,7 @@ a{color:var(--accent-2);}
 
 <section class="sec">
   <p class="eyebrow">02 · 数字</p>
-  <h2>八条计数，各对一条 Lean 定理</h2>
+  <h2>逐条计数，各对一条 Lean 定理</h2>
   <ul class="facts">
     <li><span class="fact-n">60 / 59</span><span class="fact-l">存图 60 幅，正文 59 象（第 60 象为补位）</span><span class="fact-t">miBen_length · miBenFilled_length</span></li>
     <li><span class="fact-n">51</span><span class="fact-l">去重后只剩 51 卦</span><span class="fact-t">miBen_distinct</span></li>
@@ -199,6 +209,9 @@ a{color:var(--accent-2);}
     <li><span class="fact-n">13</span><span class="fact-l">通行本前 60 用过、秘本没用到的卦</span><span class="fact-t">miBen_unused_count</span></li>
     <li><span class="fact-n">17 / 22 / 20</span><span class="fact-l">三元分布：上元、中元、下元</span><span class="fact-t">miBen_yuan</span></li>
     <li><span class="fact-n">4</span><span class="fact-l">通行本缺的蹇、谦、小过、归妹，秘本全有</span><span class="fact-t">miBen_has_tongxing_missing</span></li>
+    <li><span class="fact-n">8 / 4</span><span class="fact-l">巽、兑两宫 8 卦全用；乾宫 8 卦只用 4 个</span><span class="fact-t">gongUsed_counts</span></li>
+    <li><span class="fact-n">4·1·1·2·0·3·2·0</span><span class="fact-l">未用 13 卦按宫（乾坎艮震巽离坤兑）分布</span><span class="fact-t">gongUnused_counts</span></li>
+    <li><span class="fact-n">24 格</span><span class="fact-l">三元 × 卦宫 计数表</span><span class="fact-t">yuanGong_shang · zhong · xia</span></li>
   </ul>
 </section>
 
@@ -210,8 +223,69 @@ a{color:var(--accent-2);}
 
 <section class="sec">
   <p class="eyebrow">04 · 缺卦</p>
-  <h2>两边都没用到的 13 卦</h2>
-  <p>秘本 51 卦（去重）加上这 13 卦正好是六十四卦：遁、否、晋、大有、师、渐、解、随、旅、未济、同人、临、夬。</p>
+  <h2>未用的 13 卦，原本排在通行本哪一象</h2>
+  <p>秘本 51 卦（去重）加上这 13 卦正好是六十四卦。它们散在通行本第 3 到第 54 象之间，没连成一串：</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th scope="col">通行本象</th><th scope="col">卦</th><th scope="col">所属宫</th></tr></thead>
+      <tbody>
+        <tr><td class="num">3</td><td>遁</td><td>乾</td></tr>
+        <tr><td class="num">4</td><td>否</td><td>乾</td></tr>
+        <tr><td class="num">7</td><td>晋</td><td>乾</td></tr>
+        <tr><td class="num">8</td><td>大有</td><td>乾</td></tr>
+        <tr><td class="num">16</td><td>师</td><td>坎</td></tr>
+        <tr><td class="num">24</td><td>渐</td><td>艮</td></tr>
+        <tr><td class="num">27</td><td>解</td><td>震</td></tr>
+        <tr><td class="num">32</td><td>随</td><td>震</td></tr>
+        <tr><td class="num">42</td><td>旅</td><td>离</td></tr>
+        <tr><td class="num">44</td><td>未济</td><td>离</td></tr>
+        <tr><td class="num">48</td><td>同人</td><td>离</td></tr>
+        <tr><td class="num">51</td><td>临</td><td>坤</td></tr>
+        <tr><td class="num">54</td><td>夬</td><td>坤</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">按宫点：乾 4、离 3、震 2、坤 2、坎 1、艮 1，巽、兑一卦不落。翻过来说，巽宫和兑宫 8 卦全用，乾宫 8 卦只用了 4 个。</p>
+      <div class="bar"><span>乾</span><span>4 / 8</span></div>
+      <div class="track"><i style="width:50.0%"></i></div>
+      <div class="bar"><span>坎</span><span>7 / 8</span></div>
+      <div class="track"><i style="width:87.5%"></i></div>
+      <div class="bar"><span>艮</span><span>7 / 8</span></div>
+      <div class="track"><i style="width:87.5%"></i></div>
+      <div class="bar"><span>震</span><span>6 / 8</span></div>
+      <div class="track"><i style="width:75.0%"></i></div>
+      <div class="bar"><span>巽</span><span>8 / 8</span></div>
+      <div class="track"><i style="width:100.0%"></i></div>
+      <div class="bar"><span>离</span><span>5 / 8</span></div>
+      <div class="track"><i style="width:62.5%"></i></div>
+      <div class="bar"><span>坤</span><span>6 / 8</span></div>
+      <div class="track"><i style="width:75.0%"></i></div>
+      <div class="bar"><span>兑</span><span>8 / 8</span></div>
+      <div class="track"><i style="width:100.0%"></i></div>
+  <p class="figcap">每宫被秘本用到的卦数（去重 51 卦），满格 8 卦。</p>
+</section>
+
+<section class="sec">
+  <p class="eyebrow">05 · 分布</p>
+  <h2>三元 × 卦宫：59 象落在哪一格</h2>
+  <p>行是宫，列是三元，格子里是象数（重卦各算一象）。列合计 17 / 22 / 20，总 59；第 60 象三元记「佚」，不入此表。</p>
+  <div class="tablewrap">
+    <table class="matrix">
+      <thead><tr><th scope="col">宫</th><th scope="col">上元</th><th scope="col">中元</th><th scope="col">下元</th><th scope="col">合计</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">乾</th><td style="background:rgba(40,80,107,0.14)">1</td><td style="background:rgba(40,80,107,0.32)">3</td><td style="background:rgba(40,80,107,0.14)">1</td><td>5</td></tr>
+        <tr><th scope="row">坎</th><td style="background:rgba(40,80,107,0.41)">4</td><td style="background:rgba(40,80,107,0.23)">2</td><td style="background:rgba(40,80,107,0.23)">2</td><td>8</td></tr>
+        <tr><th scope="row">艮</th><td style="background:rgba(40,80,107,0.41)">4</td><td style="background:rgba(40,80,107,0.50)">5</td><td style="background:rgba(40,80,107,0.05)">0</td><td>9</td></tr>
+        <tr><th scope="row">震</th><td style="background:rgba(40,80,107,0.23)">2</td><td style="background:rgba(40,80,107,0.23)">2</td><td style="background:rgba(40,80,107,0.32)">3</td><td>7</td></tr>
+        <tr><th scope="row">巽</th><td style="background:rgba(40,80,107,0.05)">0</td><td style="background:rgba(40,80,107,0.32)">3</td><td style="background:rgba(40,80,107,0.59)">6</td><td>9</td></tr>
+        <tr><th scope="row">离</th><td style="background:rgba(40,80,107,0.14)">1</td><td style="background:rgba(40,80,107,0.41)">4</td><td style="background:rgba(40,80,107,0.05)">0</td><td>5</td></tr>
+        <tr><th scope="row">坤</th><td style="background:rgba(40,80,107,0.23)">2</td><td style="background:rgba(40,80,107,0.14)">1</td><td style="background:rgba(40,80,107,0.41)">4</td><td>7</td></tr>
+        <tr><th scope="row">兑</th><td style="background:rgba(40,80,107,0.32)">3</td><td style="background:rgba(40,80,107,0.23)">2</td><td style="background:rgba(40,80,107,0.41)">4</td><td>9</td></tr>
+        <tr class="tot"><th scope="row">合计</th><td>17</td><td>22</td><td>20</td><td>59</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">偏得最显眼的两格：巽宫下元 6、上元 0；离宫下元 0。坎宫、艮宫上元各 4 象。这只是把 59 象摆开看，24 格里多数是 0–3，别当规律。</p>
 </section>
 
 <section class="sec">

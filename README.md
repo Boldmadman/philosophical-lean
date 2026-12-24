@@ -185,9 +185,10 @@ LEAN_PATH=. lean IdeologyAudit_check.lean
 - 与通行本逐位比对：60 象中只有象 5（观）、象 60（咸）同位（`miBenFilled_vs_tongxing`）。
 - 按语自认重卦只有象 4、象 9（`miBenSelfNote_all`）；第 5 象异文「臥地觀」/「風地觀」（`yiWen`）。
 - 第 60 象（咸）据通行本末象补位，三元记「佚」，非秘本原字（`miBenFu`）。
-- 三元分布 上 17 / 中 22 / 下 20；通行本前 60 用过而秘本未用的 13 卦见 `miBenUnused`。
+- 三元分布 上 17 / 中 22 / 下 20；通行本前 60 用过而秘本未用的 13 卦见 `miBenUnused`，象号见 `miBenUnusedPos`（第 3–54 象）。
+- 卦宫分布：每宫用卦数 `gongUsed_counts`（巽、兑 8 卦全用，乾只用 4 个）、未用卦数 `gongUnused_counts`、三元 × 卦宫计数 `yuanGong_shang/zhong/xia`。
 
-`tuibei/miben_crosscheck.html` 是同一份数据的对勘表（60 行，可搜索，按重卦／同位／自注／补位筛选）；`tuibei/fig60.png` 为第六十图扫描件（1911 石印本，澳大利亚国立大学图书馆藏，JSTOR 扫描，CC BY 4.0）。
+`tuibei/miben_crosscheck.html` 是同一份数据的对勘表（60 行，可搜索，按重卦／同位／自注／补位筛选；后两节是未用 13 卦的象号与三元 × 卦宫分布）；`tuibei/fig60.png` 为第六十图扫描件（1911 石印本，澳大利亚国立大学图书馆藏，JSTOR 扫描，CC BY 4.0）。
 
 编译：
 
